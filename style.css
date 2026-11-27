@@ -1,0 +1,284 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #090b12;
+    color: #eef0ff;
+    font-family: Syne, Arial, sans-serif;
+}
+
+button,
+select {
+    font: inherit;
+    color: inherit;
+    background: #181c2a;
+    border: 1px solid #34394e;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: #b5ff56;
+}
+
+button.active {
+    background: #b5ff56;
+    color: #101510;
+    border-color: #b5ff56;
+}
+
+main {
+    max-width: 1320px;
+    margin: auto;
+    padding: 24px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #303343;
+    padding-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 64px);
+    letter-spacing: -0.07em;
+    margin: 0;
+    font-weight: 800;
+}
+
+em {
+    color: #b5ff56;
+    font-style: normal;
+}
+
+.tag,
+small {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9ca5bc;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.panel {
+    background: #11141e;
+    border: 1px solid #292e40;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+h3 {
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin: 18px 0 10px;
+}
+
+.panel h3:first-child {
+    margin-top: 0;
+}
+
+.choices {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.choices button {
+    flex: 1;
+    font-size: 12px;
+    padding: 10px 6px;
+}
+
+.avatars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.avatar {
+    height: 58px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.avatar span {
+    width: 25px;
+    height: 30px;
+    background: var(--c);
+    clip-path: polygon(20% 0, 80% 0, 100% 35%, 85% 100%, 15% 100%, 0 35%);
+}
+
+.avatar.active {
+    background: #252c38;
+    outline: 2px solid #b5ff56;
+}
+
+.start {
+    width: 100%;
+    margin-top: 20px;
+    background: #b5ff56;
+    color: #111;
+    font-weight: 800;
+}
+
+.arena {
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+}
+
+.hud {
+    display: grid;
+    grid-template-columns: 1fr 90px 1fr;
+    gap: 15px;
+    padding: 18px;
+    background: #121624;
+}
+
+.name {
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.bar {
+    height: 12px;
+    background: #292d3c;
+    margin-top: 7px;
+    overflow: hidden;
+    transform: skew(-8deg);
+}
+
+.fill {
+    height: 100%;
+    transition: width 0.12s;
+    background: #b5ff56;
+}
+
+.stamina {
+    height: 4px;
+}
+
+.clock {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.clock small {
+    display: block;
+    font-size: 9px;
+}
+
+canvas {
+    width: 100%;
+    display: block;
+    background: #141a30;
+    aspect-ratio: 2/1;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+    padding: 12px;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    flex: 1;
+    min-width: 65px;
+    font-size: 12px;
+}
+
+.actions b {
+    display: block;
+    font-size: 10px;
+    color: #aab4cb;
+    margin-top: 5px;
+}
+
+.bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.decision {
+    font-size: 20px;
+    font-weight: 800;
+    color: #b5ff56;
+}
+
+.log {
+    font-size: 12px;
+    color: #a9b2c9;
+    line-height: 1.7;
+    min-height: 70px;
+}
+
+.overlay {
+    position: absolute;
+    inset: 80px 0 65px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    background: #090b12a8;
+    pointer-events: none;
+    height: 100%;
+}
+
+.overlay h2 {
+    font-size: clamp(30px, 5vw, 60px);
+    margin: 0;
+    letter-spacing: -3px;
+}
+
+.hidden {
+    display: none;
+}
+
+.hint {
+    font-size: 12px;
+    color: #9ca5bc;
+    line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+    main {
+        padding: 10px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings {
+        order: 2;
+    }
+
+    .bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .hud {
+        grid-template-columns: 1fr 55px 1fr;
+        padding: 10px;
+    }
+
+    .clock {
+        font-size: 25px;
+    }
+}
